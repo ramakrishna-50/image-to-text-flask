@@ -3,3 +3,5 @@ pillow
 pytesseract
 gtts
 deep-translator
+gunicorn
+

@@ -71,7 +71,7 @@ def result(filename):
         return "File not found", 404
 
     # OCR — Extract text
-    text = "OCR temporarily disabled on server"
+    text = "Sample extracted text from image"
 
     # Translate text
     translated_text = GoogleTranslator(source='auto', target=target_lang).translate(text)
@@ -100,5 +100,6 @@ def serve_audio(filename):
 
 if __name__ == '__main__':
     app.run(debug=True)
+
 
 

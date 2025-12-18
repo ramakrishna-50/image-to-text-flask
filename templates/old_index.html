@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image to Text Language Conversion & Translation System</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #4ac1ff, #0074d9);
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 26px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 420px;
+            padding: 30px;
+            margin: 50px auto;
+            background: #ffffff;
+            color: #333;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 15px;
+            display: block;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        select, input[type=file], button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input[type=file] {
+            background: #f7f7f7;
+        }
+
+        select {
+            background: #f7f7f7;
+        }
+
+        button {
+            margin-top: 25px;
+            background: #0074d9;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #005fa3;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            opacity: 0.8;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Image to Text Language Conversion & Translation System</h2>
+
+<div class="container">
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Select Image File:</label>
+        <input type="file" name="file" required>
+
+        <label>Select Output Language:</label>
+        <select name="output_lang" required>
+            <option value="en">English</option>
+            <option value="te">Telugu</option>
+            <option value="hi">Hindi</option>
+            <option value="ta">Tamil</option>
+            <option value="kn">Kannada</option>
+            <option value="ml">Malayalam</option>
+            <option value="gu">Gujarati</option>
+            <option value="mr">Marathi</option>
+        </select>
+
+        <button type="submit">Process</button>
+    </form>
+</div>
+
+<footer>
+    © 2025 | Image to Text Language Conversion & Translation System
+</footer>
+
+</body>
+</html>

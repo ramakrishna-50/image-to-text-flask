@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processing Result</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f2f7ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            padding: 25px;
+            background: #0074d9;
+            color: white;
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 850px;
+            margin: 30px auto;
+            padding: 25px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+            border: 2px solid #e5e5e5;
+        }
+
+        .box {
+            background: #f7faff;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #0074d9;
+            font-size: 15px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Image to Text Language Conversion & Translation - Result</h2>
+
+<div class="container">
+
+    <!-- Image -->
+    <div class="section card">
+        <h3>📸 Uploaded Image</h3>
+        <img src="{{ image_path }}" alt="Uploaded Image">
+    </div>
+
+    <!-- OCR Text -->
+    <div class="section card">
+        <h3>📝 Extracted Text (OCR)</h3>
+        <div class="box">{{ original_text }}</div>
+    </div>
+
+    <!-- Translated Text -->
+    <div class="section card">
+        <h3>🌐 Translated Text ({{ output_lang | upper }})</h3>
+        <div class="box">{{ translated_text }}</div>
+    </div>
+
+    <!-- Audio -->
+    <div class="section card">
+        <h3>🔊 Audio Output (Text-to-Speech)</h3>
+        <audio controls>
+            <source src="{{ url_for('serve_audio', filename=audio_filename) }}" type="audio/mpeg">
+        </audio>
+    </div>
+
+</div>
+
+<footer>
+    © 2025 | Image to Text Language Conversion & Translation System
+</footer>
+
+</body>
+</html>

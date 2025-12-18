@@ -1,0 +1,108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    align-items: center;
+    background-color: #0b3c5d;
+    color: white;
+    padding: 20px;
+}
+
+.logo {
+    width: 120px;
+    height: auto;
+    margin-right: 20px;
+}
+
+.header-text h1 {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.header-text h3 {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.header-text h4 {
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    display: flex;
+    height: calc(100vh - 140px);
+}
+
+/* LEFT SECTION */
+.left-section {
+    width: 60%;
+    padding: 50px;
+    background-color: #f4f6f8;
+}
+
+.left-section h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.left-section ul {
+    margin-top: 20px;
+}
+
+.left-section ul li {
+    font-size: 18px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* RIGHT SECTION */
+.right-section {
+    width: 40%;
+    background-color: #ffffff;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.right-section label {
+    font-weight: bold;
+    margin-top: 15px;
+    display: block;
+}
+
+.right-section input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.right-section button {
+    margin-top: 30px;
+    padding: 12px;
+    background-color: #0b3c5d;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.right-section button:hover {
+    background-color: #062a40;
+}

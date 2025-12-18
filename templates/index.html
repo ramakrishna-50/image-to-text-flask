@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ST ANN'S COLLEGE — Login</title>
+    <style>
+        :root{
+            --primary:#0B6EFD;
+            --accent:#0a58ca;
+            --bg: linear-gradient(180deg,#e6f2ff 0%,#d9ebff 100%);
+            --card:#ffffff;
+            --muted:#6b7280;
+            --max-width:1000px;
+        }
+        html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, -apple-system, 'Helvetica Neue', Arial}
+        body{background:var(--bg);display:flex;flex-direction:column;align-items:center}
+
+        /* Top header */
+        .site-header{width:100%;background:transparent;padding:18px 24px;box-sizing:border-box}
+        .header-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;gap:18px}
+        .logo{width:72px;height:72px;border-radius:8px;object-fit:cover;border:2px solid rgba(0,0,0,0.06)}
+        .title-block{flex:1}
+        .college-name{font-size:20px;font-weight:700;color:#05243a;letter-spacing:0.6px}
+        .subscript{font-size:13px;color:var(--muted);margin-top:4px}
+        .department{font-size:14px;color:var(--primary);font-weight:600;margin-top:2px}
+
+        /* Main area */
+        .main{max-width:var(--max-width);width:100%;display:flex;gap:30px;padding:30px 20px;box-sizing:border-box;justify-content:center;align-items:center;min-height:60vh}
+
+        /* centered single column */
+        .main.centered{padding-top:60px;padding-bottom:40px}
+        .right-panel{width:420px;background:var(--card);padding:28px;border-radius:14px;box-shadow:0 18px 45px rgba(2,6,23,0.07);transition:transform .28s ease, box-shadow .28s ease}
+        .right-panel:hover{transform:translateY(-4px);box-shadow:0 28px 60px rgba(2,6,23,0.09)}
+        .login-title{font-size:20px;font-weight:800;color:#05243a;margin-bottom:12px}
+        .form-row{margin-bottom:14px}
+        label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+        input[type="text"],input[type="password"]{width:100%;padding:12px;border:1px solid #eaf2ff;border-radius:10px;background:#fbfdff;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+        .btn{width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--primary),var(--accent));color:white;font-weight:800;cursor:pointer;margin-top:8px;transition:transform .18s ease,box-shadow .18s ease}
+        .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(11,110,253,0.12)}
+        .btn:active{transform:scale(.98)}
+
+        /* clicked animation (pulse) */
+        .btn.clicked{animation:pulse .35s ease-out;box-shadow:0 8px 30px rgba(11,110,253,0.18)}
+        @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(.96)}100%{transform:scale(1)}}
+
+        .helper{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+
+        footer{max-width:var(--max-width);width:100%;padding:10px 24px;box-sizing:border-box;text-align:center;color:var(--muted);font-size:13px}
+
+        /* Responsive */
+        @media (max-width:900px){
+            .main{flex-direction:column;padding:20px}
+            .right-panel{width:100%}
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <img src="{{ url_for('static', filename='logo-final.png') }}"
+             alt="ST ANNS Logo"
+             class="logo"
+             decoding="async"
+             loading="lazy"
+             onerror="if(this.src.indexOf('images/1.jpg')==-1){this.src='{{ url_for('static', filename='images/1.jpg') }}';}else{this.style.display='none';}">
+        <div class="title-block">
+            <div class="college-name">ST ANNS COLLEGE OF ENGINEERING &amp; TECHNOLOGY</div>
+            <div class="subscript">An Autonomous Institution</div>
+            <div class="department">Department: Artificial Intelligence &amp; Machine Learning</div>
+        </div>
+    </div>
+</header>
+
+<main class="main centered">
+    <aside class="right-panel">
+        <div class="login-title">Authentication</div>
+        <form id="loginForm" method="POST" action="/login">
+            <div class="form-row">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" placeholder="Your username" required>
+            </div>
+            <div class="form-row">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Your password" required>
+            </div>
+            <button id="signinBtn" class="btn" type="submit">Sign In</button>
+            <div class="helper">Don't have an account? Contact the admin.</div>
+        </form>
+    </aside>
+</main>
+
+<script>
+    // Smooth click animation and short delay so the animation is visible
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+        const btn = document.getElementById('signinBtn');
+        // play animation
+        btn.classList.add('clicked');
+        // disable inputs to prevent double-submits
+        Array.from(this.elements).forEach(el => el.disabled = true);
+        // short delay to allow animation to show
+        e.preventDefault();
+        setTimeout(()=>{ this.submit(); }, 350);
+    });
+</script>
+
+<footer>© 2025 | ST ANNS COLLEGE — Image to Text Language Conversion &amp; Translation System</footer>
+
+</body>
+</html>

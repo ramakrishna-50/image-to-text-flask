@@ -71,7 +71,8 @@ def result(filename):
         return "File not found", 404
 
     # OCR — Extract text
-    text = "Sample extracted text from image"
+    text = pytesseract.image_to_string(image)
+
 
     # Translate text
     translated_text = GoogleTranslator(source='auto', target=target_lang).translate(text)
@@ -100,6 +101,7 @@ def serve_audio(filename):
 
 if __name__ == '__main__':
     app.run(debug=True)
+
 
 
 
